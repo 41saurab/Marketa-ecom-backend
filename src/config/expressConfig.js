@@ -13,7 +13,14 @@ if (!fs.existsSync("./public")) {
 
 const application = express();
 
-application.use(cors());
+application.use(
+    cors({
+        origin: process.env.FRONTEND_URL,
+        methods: ["GET", "POST", "DELETE", "PUT", "PATCH"],
+        allowedHeaders: ["Content-Type", "Authorization"],
+        credentials: true,
+    })
+);
 application.use(express.json());
 application.use(express.urlencoded({ extended: true }));
 
